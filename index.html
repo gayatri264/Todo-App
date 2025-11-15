@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo App</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f3f7fc;
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+.container {
+    text-align: center;
+    width: 600px;
+}
+
+.header .icon {
+    background: #e3eeff;
+    color: #3b82f6;
+    font-size: 30px;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 10px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.header p {
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.input-section {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.input-section input {
+    width: 450px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    font-size: 15px;
+}
+
+.input-section button {
+    padding: 14px 25px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.input-section button:hover {
+    background: #2563eb;
+}
+
+ul {
+    list-style: none;
+    margin-top: 25px;
+}
+
+ul li {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    border-left: 5px solid #3b82f6;
+}
+
+ul li span {
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#emptyText {
+    margin-top: 25px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="icon">✔</div>
+        <h1>Todo App</h1>
+        <p>Keep track of your tasks with ease</p>
+    </div>
+
+    <div class="input-section">
+        <input type="text" id="todoInput" placeholder="What needs to be done?">
+        <button onclick="addTodo()">+ Add</button>
+    </div>
+
+    <ul id="todoList"></ul>
+    <p id="emptyText">No todos yet. Add one to get started!</p>
+</div>
+
+<script>
+function addTodo() {
+    const todoText = document.getElementById('todoInput').value;
+    const todoList = document.getElementById('todoList');
+    const emptyText = document.getElementById('emptyText');
+
+    if (todoText.trim() === "") return;
+
+    const li = document.createElement('li');
+    li.innerHTML = `${todoText} <span onclick="removeTodo(this)">x</span>`;
+
+    todoList.appendChild(li);
+    document.getElementById('todoInput').value = "";
+
+    emptyText.style.display = "none";
+}
+
+function removeTodo(element) {
+    element.parentElement.remove();
+
+    const todoList = document.getElementById('todoList');
+    if (todoList.children.length === 0) {
+        document.getElementById('emptyText').style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
